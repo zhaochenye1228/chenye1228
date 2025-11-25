@@ -1,0 +1,26 @@
+# 数据路径（确保图像文件存在）
+train_image_root: 'E:\\BLIP-main\\coco_images'
+train_ann_root: 'E:\\BLIP-main\\Blip_json\\blip_train_all.json'
+val_image_root: 'E:\\BLIP-main\\coco_images'
+val_ann_root: 'E:\\BLIP-main\\Blip_json\\blip_train_all.json'
+test_image_root: 'E:\\BLIP-main\\coco_images'
+test_ann_root: 'E:\\BLIP-main\\Blip_json\\blip_train_all.json'
+
+# 模型参数
+image_size: 384
+vit: "base"
+prompt: "a picture of "
+max_length: 20
+pretrained: ""  # 可选：添加预训练权重路径
+
+# 训练参数（适配小样本）
+batch_size: 1
+max_epoch: 5
+init_lr: 1e-7
+min_lr: 1e-8
+weight_decay: 0.2
+grad_clip: 0.1
+
+# 生成参数
+num_beams: 2
+min_length: 3

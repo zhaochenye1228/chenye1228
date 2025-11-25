@@ -1,0 +1,163 @@
+<!--
+ * @Author: CP058 2435906209@qq.com
+ * @Date: 2025-10-28 09:33:06
+ * @LastEditors: CP058 2435906209@qq.com
+ * @LastEditTime: 2025-10-28 09:34:31
+ * @FilePath: templates/client.html
+ * @Description: 这是默认设置,可以在设置》工具》File Description中进行配置
+ -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>图片标注测试工具</title>
+    <style>
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .model-info {
+            color: #666;
+            text-align: center;
+            margin: 10px 0 20px;
+            padding: 10px;
+            background-color: #f0f7ff;
+            border-radius: 5px;
+        }
+        .upload-area {
+            text-align: center;
+            margin: 20px 0;
+        }
+        #imageInput {
+            padding: 10px;
+            margin: 10px 0;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #4285f4;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #3367d6;
+        }
+        #preview {
+            margin: 20px 0;
+            text-align: center;
+        }
+        #preview img {
+            max-width: 80%;
+            max-height: 500px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 5px;
+            display: none;
+        }
+        .result h3 {
+            color: #2d3748;
+            margin-top: 0;
+        }
+        .error {
+            color: #dc2626;
+            padding: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>图片标注测试工具</h1>
+        <div class="model-info">
+            <p>当前使用模型：<strong>{{ model_name }}</strong></p>
+        </div>
+
+        <div class="upload-area">
+            <input type="file" id="imageInput" accept="image/*" required>
+            <br>
+            <button onclick="uploadImage()">上传图片测试</button>
+        </div>
+
+        <div id="preview"></div>
+
+        <div class="result" id="resultArea">
+            <h3>预测结果</h3>
+            <p>使用模型：<span id="usedModel"></span></p>
+            <p>标注结果：<span id="prediction"></span></p>
+            <p>置信度：<span id="confidence"></span></p>
+        </div>
+
+        <div id="errorArea" class="error"></div>
+    </div>
+
+    <script>
+function uploadImage() {
+    const fileInput = document.getElementById('imageInput');  // 修复拼写错误
+    const file = fileInput.files[0];
+    const errorArea = document.getElementById('errorArea');    // 修复拼写错误
+    const resultArea = document.getElementById('resultArea');  // 修复拼写错误
+
+    // 重置显示区域
+    errorArea.innerHTML = '';
+    resultArea.style.display = 'none';
+
+    if (!file) {
+        errorArea.innerHTML = '请先选择一张图片';
+        return;
+    }
+
+    // 预览图片
+    const preview = document.getElementById('preview');
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        preview.innerHTML = `<img src="${e.target.result}" alt="预览图">`;
+    };
+    reader.readAsDataURL(file);
+
+    // 上传图片到服务端
+    const formData = new FormData();
+    formData.append('image', file);
+
+    fetch('/predict', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.error) {
+            errorArea.innerHTML = data.error;
+        } else {
+            // 显示结果
+            document.getElementById('usedModel').textContent = data.model_used;
+            document.getElementById('prediction').textContent = data.prediction;
+            document.getElementById('confidence').textContent = data.confidence;
+            resultArea.style.display = 'block';
+        }
+    })
+    .catch(error => {
+        errorArea.innerHTML = `请求失败：${error.message}`;
+    });
+}
+    </script>
+</body>
+</html>

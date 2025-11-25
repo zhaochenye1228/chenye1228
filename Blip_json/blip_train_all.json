@@ -1,0 +1,50 @@
+[
+  {
+    "image": "000000000001.jpg",
+    "caption": "图片中有: lamp（打开的）"
+  },
+  {
+    "image": "000000000009.jpg",
+    "caption": "图片中有: vegetable（新鲜的）"
+  },
+  {
+    "image": "000000000016.jpg",
+    "caption": "图片中有: baseball（滚动的）"
+  },
+  {
+    "image": "000000000019.jpg",
+    "caption": "图片中有: cow（正在吃的）"
+  },
+  {
+    "image": "000000000025.jpg",
+    "caption": "图片中有: giraffe（正在吃的）"
+  },
+  {
+    "image": "000000000030.jpg",
+    "caption": "图片中有: flowers（在墙上的）"
+  },
+  {
+    "image": "000000000034.jpg",
+    "caption": "图片中有: zebra（正在吃的）"
+  },
+  {
+    "image": "000000000057.jpg",
+    "caption": "图片中有: tennis（滚动的）"
+  },
+  {
+    "image": "000000000139.jpg",
+    "caption": "图片中有: bottle（在桌子上的）"
+  },
+  {
+    "image": "000000000285.jpg",
+    "caption": "图片中有: bear（正在休息的）"
+  },
+  {
+    "image": "000000000632.jpg",
+    "caption": "图片中有: pillow（在椅子上的）"
+  },
+  {
+    "image": "000000000724.jpg",
+    "caption": "图片中有: stop sign（在地面上的）"
+  }
+]

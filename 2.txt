@@ -1,0 +1,9 @@
+"""
+Author: CP058 2435906209@qq.com
+Date: 2025-10-27 14:35:10
+LastEditors: CP058 2435906209@qq.com
+LastEditTime: 2025-10-27 14:36:45
+FilePath: train_caption.py
+Description: 这是默认设置,可以在设置》工具》File Description中进行配置
+"""
+ status_map = {"on": "打开的","fresh": "新鲜的", "rooling": "滚动的", "eating": "正在吃的","on the wall":"在墙上的","using":"正在使用的","on the table":"在桌子上的","resting":"正在休息的","on the chair":"在椅子上的","on the ground":"在地面上的"}
